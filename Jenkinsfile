@@ -5,7 +5,7 @@ pipeline {
 
         stage('Clone') {
             steps {
-                git 'https://github.com/coachmax8/test-repo-april.git'
+                git 'https://github.com/Coach-max8/test-repo-april.git'
             }
         }
 
