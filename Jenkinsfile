@@ -9,19 +9,11 @@ pipeline {
             }
         }
 
-        stage('Backup to S3') {
-            steps {
-                sh '''
-                zip -r backup.zip index.html
-                aws s3 cp backup.zip s3://devops-ci-cd-bucket-yourname/
-                '''
-            }
-        }
-
         stage('Deploy to Apache') {
             steps {
                 sh '''
                 sudo cp index.html /var/www/html/
+                sudo systemctl restart apache2
                 '''
             }
         }
